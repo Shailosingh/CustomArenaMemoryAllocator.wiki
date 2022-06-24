@@ -15,3 +15,5 @@ Under the hood, this will allocate `sizeof(size_t) + sizeof(int) = 8 + 4 = 12 by
 At the memory block allocated it will look like this: `04 00 00 00 00 00 00 00 | FF 00 00 00`
 
 The first part of the memory is the number of bytes in the allocation (4 bytes) and the last part is the actual allocation. The "|" is right before the pointer that will be returned to the user.
+
+NOTE: In the memory block example above, the bytes may appear to be in reverse. This is because both the integer and blockSize are in [Little Endian](https://chortle.ccsu.edu/assemblytutorial/Chapter-15/ass15_3.html)
